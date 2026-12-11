@@ -28,6 +28,7 @@ nexus-inventory-report-*
 !src/**/*.csv
 
 # Sensitive Configuration & Keys
+nexus-local.properties
 .env
 .env.*
 !.env.example
