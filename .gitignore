@@ -2,6 +2,7 @@
 target/
 *.class
 *.jar
+!.mvn/wrapper/maven-wrapper.jar
 *.war
 *.ear
 *.nar
@@ -26,8 +27,10 @@ nexus-inventory-report-*
 *.xlsx
 *.csv
 !src/**/*.csv
+!docs/
+!docs/**
 
-# Sensitive Configuration & Keys
+# Sensitive Configuration & Local Machine Overrides
 nexus-local.properties
 .env
 .env.*
@@ -60,7 +63,7 @@ nbdist/
 nbactions.xml
 nb-configuration.xml
 
-# OS Files
+# OS & Temporary Files
 Thumbs.db
 Thumbs.db:encryptable
 ehthumbs.db

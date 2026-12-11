@@ -93,18 +93,32 @@ public class DatabaseMigrator {
     }
 
     /**
-     * Quietly verifies and repairs default user BCrypt hashes once per application session.
-     * Safe to call during startup even if the database is temporarily unavailable.
+     * Quietly verifies schema initialization and default user BCrypt hashes once per session.
+     * Automatically executes schema.sql and data.sql if the users table does not exist yet.
      */
     public static void ensureDefaultUsersSeededQuietly() {
         if (defaultUsersVerified) {
             return;
         }
         try (Connection conn = DatabaseConnection.getConnection()) {
+            if (!tableExists(conn, "users")) {
+                LOGGER.info("Fresh database detected; applying schema.sql and data.sql automatically...");
+                executeSqlScript(conn, "database/schema.sql");
+                executeSqlScript(conn, "database/data.sql");
+            }
             ensureDefaultUsersSeeded(conn);
             defaultUsersVerified = true;
         } catch (Exception e) {
-            LOGGER.log(Level.FINE, "Skipped startup user credential verification: " + e.getMessage(), e);
+            LOGGER.log(Level.FINE, "Skipped startup database initialization: " + e.getMessage(), e);
+        }
+    }
+
+    private static boolean tableExists(Connection conn, String tableName) throws SQLException {
+        try (PreparedStatement stmt = conn.prepareStatement("SHOW TABLES LIKE ?")) {
+            stmt.setString(1, tableName);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
         }
     }
 

@@ -321,7 +321,7 @@ public final class ThemeManager {
     }
 
     public static Color sidebarDivider() {
-        return darkActive ? new Color(0x1E293B) : new Color(0x1E293B);
+        return new Color(0x1E293B);
     }
 
     public static Color borderSubtle() {
